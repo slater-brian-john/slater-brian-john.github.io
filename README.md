@@ -28,7 +28,7 @@ Software engineer and engineering leader with 12+ years of experience designing 
 
 * Building a “factory” model for rapidly delivering scalable healthcare SaaS products.
 * Designed reusable monolith leveraging Python (django), Docker, ECS Fargate (AWS), Postgres and Clickhouse.
-* Built resusable frontend with technical partner.
+* Built reusable frontend with technical partner.
 
 ⸻
 
@@ -90,7 +90,7 @@ Software engineer and engineering leader with 12+ years of experience designing 
 
 #### Feb 2018 – Feb 2019 | Chicago, IL
 
-##### TLDR; Python, Dango, Java, DropWizard, Redis, RabbitMQ, Celery, K8s, Helm, AWS
+##### TLDR; Python, Django, Java, DropWizard, Redis, RabbitMQ, Celery, K8s, Helm, AWS
 
 * Led the Efficiency Team, supporting customer success operations by unifying disparate systems and eliminating manual workflows through automation, backend service integration, and process redesign.
 * Built internal tools in Python (Django) that reduced resolution times for support agents and improved end-to-end operational visibility.
@@ -106,7 +106,7 @@ Software engineer and engineering leader with 12+ years of experience designing 
 
 #### Oct 2016 – Feb 2018 | Austin, TX
 
-##### TLDR; Java & Spring Boot & Apach Nifi & Docker & Rancher v1 & AWS
+##### TLDR; Java & Spring Boot & Apache NiFi & Docker & Rancher v1 & AWS
 
 * Worked on US military fleet optimization technology via complex maintenance scheduling
 
@@ -120,7 +120,7 @@ Software engineer and engineering leader with 12+ years of experience designing 
 ##### TLDR;  Java & Spring MVC & ExtJS & Eclipse w/ D3
 
 * Built combinatorics system that would validate marketing forecasts to minimize tooling waste 10 years before cars were built
-* Application save ~2 billion off supply chain in 2 years
+* Application saved ~$2 billion off supply chain in 2 years
 * Met a great mentor who made me realize I didn't need to go back to school to do what I was already doing
 
 ⸻
@@ -169,5 +169,5 @@ Software engineer and engineering leader with 12+ years of experience designing 
 
 #### 2010 – 2012 | Bloomington, IN
 
-* In advanced Mircosoft Excel reinforcing foundational problem-solving and communication skills.
+* In advanced Microsoft Excel reinforcing foundational problem-solving and communication skills.
 
