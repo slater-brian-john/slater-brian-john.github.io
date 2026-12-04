@@ -1,476 +1,250 @@
 <!DOCTYPE html>
+<!--
+  Hi. You opened view-source on a resume, so you're my kind of person.
+
+  On screen this is one page. Try Ctrl+P (or Cmd+P).
+  Yes, it printed longer. That was on purpose: the short version is for skimming,
+  the long version is for whoever actually wants to know.
+
+  Everything that only shows up in print is real and checkable. Ask me about any of it.
+-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Brian Slater - Software Engineer & Engineering Leader</title>
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Brian Slater: AI Platform Engineer and Engineering Leader</title>
+<meta name="description" content="John Brian Slater: AI platform engineer and engineering leader. Graph context, evals that decide changes, and governed tools for AI agents.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root {
+    --ink: #1d1d1f;
+    --muted: #5a5a60;
+    --faint: #8a8a90;
+    --rule: #e3e3e6;
+    --accent: #b5651d;
+    --todo: #fff3bf;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 13px/1.5 var(--sans); }
+  .doc { max-width: 860px; margin: 0 auto; padding: 36px 28px 56px; }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+  a:hover { text-decoration-color: var(--accent); }
 
+  header { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+  header img { width: 64px; height: 64px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -0.01em; }
+  .role { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .contact { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .contact span + span::before { content: " · "; color: var(--faint); }
 
-    <style>
-:root {
-    /* Colors - Brand */
-    --color-primary: #222;
-    --color-secondary: #555;
-    --color-accent: #007aff;
+  .summary { font-size: 13.5px; margin: 0 0 6px; }
+  .tagline { color: var(--muted); font-style: italic; margin: 0 0 14px; }
 
-    /* Colors - Text */
-    --color-text: #222;
-    --color-text-muted: #555;
-    --color-text-light: #777;
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+       border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin: 18px 0 10px; }
+  .job { margin-bottom: 12px; break-inside: avoid-page; }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .job-title { font-weight: 650; }
+  .job-title .org { font-weight: 400; color: var(--muted); }
+  .dates { color: var(--faint); font-size: 12px; white-space: nowrap; }
+  .tldr { color: var(--muted); margin: 1px 0 3px; }
+  ul { margin: 3px 0 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .older .job { margin-bottom: 4px; }
+  .older .job-head { display: grid; grid-template-columns: 1fr auto; }
+  .skills { display: grid; grid-template-columns: 130px 1fr; gap: 3px 12px; }
+  .skills dt { color: var(--muted); }
+  .skills dd { margin: 0; }
+  .todo { background: var(--todo); border-radius: 3px; padding: 0 3px; }
+  .print-hint { color: var(--faint); font-size: 11.5px; margin-top: 22px; text-align: center; }
 
-    /* Colors - UI */
-    --color-border: #ccc;
-    --color-border-light: #e5e5e5;
-    --color-background: #fff;
-    --color-background-alt: #f7f7f7;
+  /* The long version: present in the page, shown only in print. */
+  .print-only { display: none; }
 
-    /* Typography - Font Families */
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-    --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  @media (max-width: 640px) {
+    .job-head, .older .job-head { display: block; }
+    .skills { grid-template-columns: 1fr; }
+  }
 
-    /* Typography - Font Sizes */
-    --font-size-base: 12px;
-    --font-size-small: 0.8rem;
-    --font-size-normal: 0.95rem;
-    --font-size-large: 1.05rem;
-    --font-size-xlarge: 1.6rem;
-    --font-size-table: 0.85rem;
-
-    /* Typography - Line Heights */
-    --line-height-base: 1.55;
-    --line-height-tight: 1.25;
-
-    /* Spacing */
-    --spacing-xs: 0.25rem;
-    --spacing-sm: 0.5rem;
-    --spacing-md: 1rem;
-    --spacing-lg: 1.25rem;
-    --spacing-xl: 2rem;
-
-    /* Layout */
-    --content-max-width: 1100px;
-    --border-radius: 10px;
-    --border-radius-sm: 8px;
-
-    /* Logo */
-    --logo-size: 108px;
-
-    /* Print Margins */
-    --print-margin: 0.75in;
-}
-
-/* Reset & Base Styles */
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    height: 100%;
-}
-
-body {
-    padding: var(--spacing-xl);
-    color: var(--color-text);
-    font: var(--font-size-base)/var(--line-height-base) var(--font-sans);
-    background: var(--color-background);
-}
-
-/* Document Container */
-.doc {
-    margin: 0 auto auto  auto;
-    padding-bottom: 50px;
-    max-width: var(--content-max-width);
-}
-
-/* Header */
-header {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
-}
-
-.logo {
-    width: var(--logo-size);
-    height: var(--logo-size);
-    display: inline-block;
-}
-
-.logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.titleblock h1 {
-    margin: 0;
-    font-size: var(--font-size-xlarge);
-    line-height: var(--line-height-tight);
-}
-
-.titleblock .subtitle {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-normal);
-}
-
-/* Metadata Panel */
-.meta {
-    display: grid;
-    width: 100%;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-sm) var(--spacing-md);
-    padding: var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    margin-bottom: var(--spacing-lg);
-}
-
-/* Summary Grid */
-.summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
-}
-
-.summary-cell {
-    padding: var(--spacing-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-}
-
-.summary-cell p {
-    margin: 0 0 var(--spacing-sm) 0;
-    font-weight: 600;
-    color: var(--color-text);
-}
-
-.summary-cell ul {
-    margin: 0;
-    padding-left: var(--spacing-lg);
-}
-
-.meta div span {
-    color: var(--color-text-muted);
-    display: block;
-    font-size: var(--font-size-small);
-}
-
-/* Typography */
-h1 {
-    font-size: var(--font-size-xlarge);
-    margin: var(--spacing-lg) 0 var(--spacing-sm);
-}
-
-h2 {
-    font-size: var(--font-size-large);
-    margin: var(--spacing-lg) 0 var(--spacing-xs);
-}
-
-h3 {
-    font-size: var(--font-size-normal);
-    margin: var(--spacing-md) 0 0;
-}
-
-h4 {
-    margin: 0 0 0;
-}
-
-h5 {
-    margin: 0 0 var(--spacing-xs);
-}
-
-p {
-    margin: var(--spacing-sm) 0;
-}
-
-ul, ol {
-    margin: var(--spacing-xs) 0 var(--spacing-md) var(--spacing-lg);
-}
-
-/* Code & Formulas */
-code, .formula {
-    background: var(--color-background-alt);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius-sm);
-    padding: 0.6rem 0.8rem;
-    display: block;
-    font-family: var(--font-mono);
-}
-
-/* Notes */
-.note {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-normal);
-}
-
-/* Tables */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: var(--spacing-sm) 0 var(--spacing-md) 0;
-    font-size: var(--font-size-table);
-}
-
-th, td {
-    text-align: left;
-    padding: var(--spacing-sm) 0.6rem;
-    border-bottom: 1px solid var(--color-border);
-}
-
-th {
-    font-weight: 600;
-}
-
-/* Links */
-a {
-    color: var(--color-accent);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-/* Page Breaks */
-.pagebreak {
-    page-break-before: always;
-    break-before: page;
-}
-
-/* Print Styles */
-@media print {
-    body {
-        padding: var(--print-margin);
-    }
-
-    .doc {
-        max-width: none;
-    }
-
-    a[href^="http"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.9em;
-        color: var(--color-text-muted);
-    }
-
-    h3 {
-        break-after: avoid;
-    }
-
-    /* Prevent h3 sections from breaking across pages */
-    .h3-block {
-        break-inside: avoid;
-        page-break-inside: avoid;
-    }
-}
-    </style>
+  @media print {
+    @page { margin: 0.6in; }
+    body { font-size: 10.5pt; }
+    .doc { max-width: none; padding: 0; }
+    .print-only { display: block; }
+    li.print-only { display: list-item; }
+    .screen-only { display: none !important; }
+    .todo { background: none; }
+    a { text-decoration: none; }
+    h2 { break-after: avoid-page; }
+  }
+</style>
 </head>
 <body>
-<main class="doc">
-    <header>
-        <div class="logo">
-            <img src="../assets/logo.png" alt="Logo">
-        </div>
-        <!-- Optional metadata panel; remove if not needed -->
-        <div class="meta">
-            <div class="header-title"><span>Name:</span>John Brian Slater</div>
-            <div><span>Experience: </span>12+ years</div>
-            <div><span>Email:</span>slater@fivestar.studio</div>
-            <div><span>Phone:</span>(574) 849-0614</div>
-            <div><span>Locale:</span>Columbus, IN || Charlevoix, MI</div>
-        </div>
-    </header>
+<div class="doc">
 
-    <div class="summary">
-        <h1>Summary</h1>
-        <div class="summary-grid">
-            <div class="summary-cell">
-                <p>Expertise:</p>
-                <ul>
-                    <li>monolithic systems</li>
-                    <li>distributed systems</li>
-                    <li>device/fleet monitoring</li>
-                    <li>internal tools</li>
-                    <li>legacy codebases</li>
-                </ul>
-            </div>
-            <div class="summary-cell">
-                <p>Experience:</p>
-                <ul>
-                    <li>startups 0→1</li>
-                    <li>enterprises 1→N</li>
-                </ul>
-            </div>
-            <div class="summary-cell">
-                <p>Drive:</p>
-                <ul>
-                    <li>ownership</li>
-                    <li>clear intent</li>
-                    <li>clarity in ambiguity</li>
-                    <li>rapid execution</li>
-                </ul>
-            </div>
-        </div>
+<header>
+  <img src="assets/logo.png" alt="">
+  <div>
+    <h1>John Brian Slater</h1>
+    <div class="role">AI Platform Architect · Former VP of Systems Architecture</div>
+    <div class="contact">
+      <span>slater@fivestar.studio</span><span>(574) 849-0614</span><span>Columbus, IN · Charlevoix, MI</span><span><a href="https://github.com/slater-brian-john">github.com/slater-brian-john</a></span>
     </div>
+  </div>
+</header>
 
-    <h1>Deep Dive</h1>
+<p class="summary">
+  Technical leader who sets the direction for how a company builds with AI. As VP of Systems
+  Architecture I owned the architecture across three healthcare products and helped grow ARR from
+  $50k to $5.5M through an exit. Today I build AI platforms hands-on, so the strategy I set is
+  proven in code: graph-based context, evals that decide every change, and governance that keeps
+  humans in control of agents. Agents work around the clock, so I engineer for volume: about a
+  thousand agent-driven commits a month, hundreds of repositories in one graph, pipelines over 166M+
+  rows. I work across teams and with leadership, not inside one system.
+</p>
+<p class="tagline">Tuning the harness, not chasing the model.</p>
 
-    <div class="divider"></div>
+<h2>Experience</h2>
 
-    <h3>Co-Founder | Clariti</h3>
-    <h4>Jul 2024 – Present | Remote</h4>
-    <h5>TLDR; Insurance data aggregation passion project</h5>
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Senior Software Engineer <span class="org">· Flock Safety</span></div>
+    <div class="dates">Jan 2026 – 2026</div>
+  </div>
+  <ul>
+    <li>Built, solo, a code knowledge graph across hundreds of repositories, parsed to the function, so people and agents could follow a call across services instead of grepping; proved it correct by rebuilding source files from the graph's history and diffing them against the real ones.</li>
+    <li>Piloted the team's first fully agentic coding sprint: delivered in less than half the planned time. Led the team's AI adoption and mentored two engineers.</li>
+    <li class="print-only">Graph traversal narrows candidates, then vector similarity ranks them; millions of nodes and edges re-index in minutes on a laptop after I cut its memory use several times over. Cross-repo grepping nearly disappeared from my day.</li>
+    <li class="print-only">Started the next layer: linking tickets, pull requests and discussion threads, a thin index of pointers back to where each decision was made.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Founder <span class="org">· Build Fractal, and co-founded products</span></div>
+    <div class="dates">Jul 2024 – present</div>
+  </div>
+  <div class="tldr">Set the platform strategy across a portfolio of products (AI tooling, healthcare data, connected devices), each built by a team of AI agents.</div>
+  <ul>
+    <li><b>Agentic delivery at volume:</b> I run about 30 concurrent AI coding sessions across a dozen products, organised like an engineering org (workers, team leads, one lead orchestrator). Agents never stop, so the volume is real: about 1,000 commits a month on the healthcare products and 190k recorded agent actions, kept reviewable with per-PR preview environments, CI-only deploys and an operating rule for every dated incident.</li>
+    <li><b>Governed AI research tool for a museum archive</b> (live with testers): copyright rights enforced inside retrieval, every curation a human-approved proposal. Graph retrieval cut answers from ~96 s to under 0.5 s; evals raised recall@5 4.2×, and I declined a faster toolset when its recall fell.</li>
+    <li><b>Transducer:</b> generator that turns an OpenAPI spec into a typed client, CLI, MCP server, Claude skills, plugin and desktop bundle, with mock servers and replayed evals. Eight plugins built on it.</li>
+    <li><b>Multi-agent deliberation engine</b> built on game theory, plus a permission gate for coding agents that cut approval prompts about 80% without letting through secret leaks or destructive deletes. A redesigned review protocol used 97% fewer input tokens.</li>
+    <li><b>Connected water-monitoring buoys:</b> Rust firmware, signed over-the-air updates with rollback, mTLS device cloud, and a closed loop from a low-oxygen reading to an aerator on a live pond. Four units in the field.</li>
+    <li class="print-only"><b>Healthcare data:</b> payer pricing pipeline at 166M+ line items, re-shaped from 120 s queries to about 1 s for under $1/month; a harvester that turned a CMS portal with no API into three OpenAPI specs; PHI-safe capture tooling that scrubs sessions before anything is stored.</li>
+    <li class="print-only"><b>Preamp:</b> an open-source Claude plugin that helps laid-off engineers build an honest highlights reel while keeping a former employer's confidential details out; 12 evals and a desktop bundle. <a href="https://github.com/Build-Fractal/preamp">github.com/Build-Fractal/preamp</a></li>
+    <li class="print-only"><b>Public data at national scale:</b> 88k historic-landmark PDFs harvested and embedded, with measured LLM extraction accuracy and cost per run.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Principal Software Engineer (contract) <span class="org">· PointClickCare</span></div>
+    <div class="dates">Mar 2023 – Mar 2024</div>
+  </div>
+  <div class="tldr">Pitched splitting one product into three so each could scale and sell on its own; it worked.</div>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">VP of Systems Architecture, earlier Director of Engineering <span class="org">· Patient Pattern</span></div>
+    <div class="dates">Feb 2019 – Mar 2023</div>
+  </div>
+  <div class="tldr">Founding engineer through exit: $50k → $5.5M ARR. Built the products, the architecture and the team.</div>
+  <ul>
+    <li>As Director (2019–2021): built the flagship products with the technical founder, taking ARR from $50k to $1.5M.</li>
+    <li>As VP (2021–2023): owned architecture across three products and grew ARR from $1.5M to $5.5M through the exit. The team I built kept building the products and running the infrastructure.</li>
+  </ul>
+</div>
+
+<h2>Earlier</h2>
+<div class="older">
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Software Engineer II <span class="org">· SpotHero</span></div>
+    <div class="dates">Feb 2018 – Feb 2019</div>
+  </div>
+  <div class="tldr">Led the Efficiency and Operator teams of a two-sided parking marketplace; on the nightly on-call rotation.</div>
+  <ul class="print-only">
+    <li>Efficiency team: unified customer-success systems and automated manual workflows; Django internal tools cut support resolution times.</li>
+    <li>Operator team: owned the supply side, real-time inventory accuracy across thousands of partner locations; made sure valid reservations were recognised on site, reducing tows.</li>
+    <li>Hardened vendor integrations with retries, health checks and alerting, cutting incident volume. One of five first responders out of 50–60 engineers.</li>
+    <li>Python, Django, Java, Dropwizard, Redis, RabbitMQ, Celery, Kubernetes, Helm, AWS.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Software Engineer <span class="org">· Clockwork Solutions</span></div>
+    <div class="dates">Oct 2016 – Feb 2018</div>
+  </div>
+  <div class="tldr">Fleet optimization for US military maintenance scheduling.</div>
+  <ul class="print-only"><li>Java, Spring Boot, Apache NiFi, Docker, Rancher, AWS.</li></ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Software Developer, started in manual QA <span class="org">· General Motors</span></div>
+    <div class="dates">Sep 2013 – Oct 2016</div>
+  </div>
+  <div class="tldr">Combinatorics and operations research: resource optimization for capacity utilization, years before production.</div>
+  <ul class="print-only">
+    <li>Built a combinatorics system that validated marketing forecasts against tooling capacity, to cut tooling waste up to ten years before the cars were built. The application saved about $2B off the supply chain in two years.</li>
+    <li>Started in manual QA, taught myself to code after hours, and built the first automated functional-testing framework (Selenium) for Global Purchasing and Supply Chain.</li>
+    <li>Met the mentor who showed me I didn't need to go back to school to do what I was already doing.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <div class="job-title">Elected Council Member <span class="org">· City of Charlevoix</span></div>
+    <div class="dates">Feb 2020 – Oct 2021</div>
+  </div>
+  <div class="tldr">Municipal planning, infrastructure and budget oversight. Learned to get yelled at well.</div>
+</div>
+
+</div>
+
+<h2>Skills</h2>
+<dl class="skills">
+  <dt>AI platform</dt><dd>MCP servers and plugins, Claude Code, evals and golden sets, graph and vector retrieval (Memgraph, DuckDB), multi-agent systems, pydantic-ai</dd>
+  <dt>Backend and data</dt><dd>Python (Django, FastAPI, Celery), TypeScript, PostgreSQL, Parquet/DuckDB, Redis, S3, AWS (CDK, Lambda, ECS, Bedrock, IoT)</dd>
+  <dt>Devices</dt><dd>Rust embedded firmware, MQTT over mTLS, signed OTA, Modbus</dd>
+  <dt>Leadership</dt><dd>0→1 startups and 1→N scale-ups, team building, architecture strategy, regulated healthcare data (HIPAA, CMS)</dd>
+</dl>
+
+<h2>Education</h2>
+<div class="job">
+  <div class="job-title">Indiana University, Bloomington</div>
+  <div>B.S. Mathematics · B.A. Economics · B.S. Public Policy Analysis (Kelley School of Business)<span class="print-only">Mathematics on the theoretical PhD track; economics on the econometrics PhD track; first year of a PhD in econometrics completed.</span></div>
+</div>
+
+<div class="print-only">
+  <h2>Volunteering</h2>
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Board Member <span class="org">· Top of Michigan Trails Council</span></div>
+      <div class="dates">Sep 2020 – present</div>
+    </div>
     <ul>
-        <li>Architecting and building a cloud-native platform that ingests, normalizes, and analyzes MA payer contracts for skilled nursing facilities.</li>
-        <li>Designed distributed data pipelines using TypeScript, Python, PostgreSQL, Redis, S3, and Celery, ensuring accuracy and resilience.</li>
-        <li>Built service-level health checks, observability dashboards, and automated alerting—patterns directly applicable to device fleet monitoring.</li>
-        <li>Implemented backend APIs and internal tools enabling high reliability and rapid iteration with a small team.</li>
-        <li>Established engineering standards around deployments, CI/CD, error handling, and code quality.</li>
+      <li>Strategic planning, capital budgeting and oversight for a regional outdoor-recreation nonprofit; technical guidance on GIS, mapping and trail planning.</li>
+      <li>Built the staff a Claude connector so they edit the website by asking Claude: schema-checked diff, confirm, publish.</li>
     </ul>
+  </div>
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Peer Tutor <span class="org">· Kelley School of Business</span></div>
+      <div class="dates">2010 – 2012</div>
+    </div>
+    <div class="tldr">Teaching assistant for advanced Microsoft Excel.</div>
+  </div>
+</div>
 
-    <div class="divider"></div>
+<p class="print-hint screen-only">This is the one-page version. Print it, or save it as a PDF, for the long one.</p>
+<!-- lol, yes it printed longer. That was on purpose. -->
 
-    <h3>Co-Founder | Five Star Studio</h3>
-    <h4>Jul 2024 – Present | Remote</h4>
-    <h5>TLDR; Multiplier for Nursing Home passion projects</h5>
-    <ul>
-        <li>Building a "factory" model for rapidly delivering scalable healthcare SaaS products.</li>
-        <li>Designed reusable monolith leveraging Python (django), Docker, ECS Fargate (AWS), Postgres and Clickhouse.</li>
-        <li>Built resusable frontend with technical partner.</li>
-    </ul>
-
-    <div class="divider pagebreak"></div>
-
-    <h3>Co-Founder | Switch3DP</h3>
-    <h4>Jul 2024 – Present | Columbus, IN</h4>
-    <h5>TLDR; Embedded systems and design passion project</h5>
-    <ul>
-        <li>Architecting and building a hybrid cloud-edge platform for managing distributed 3D printing systems, combining backend services with IoT and embedded device orchestration.</li>
-        <li>Implemented containerized deployments of Klipper, Moonraker, and Fluidd to Raspberry Pi devices using Docker and AWS IoT Greengrass V2, enabling consistent provisioning and management of a heterogeneous device fleet.</li>
-        <li>Prototyping a local sensor compute system using NVIDIA Jetson Nano to run on-device AI models for anomaly detection, print failure prediction, and real-time sensor fusion.</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>Principal Software Engineer (Contract) & (Remote) | PointClickCare</h3>
-    <h4>Mar 2023 – Mar 2024 | Remote</h4>
-    <h5>TLDR; Split the baby</h5>
-    <ul>
-        <li>Split the 1 product into 3, so that things could be scaled and sold separately (I pitched this one, and it worked)</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>VP of Systems Architecture (Remote) | Patient Pattern</h3>
-    <h4>Oct 2021 – Mar 2023 | Columbus, IN</h4>
-    <h5>TLDR; 1.5M ARR to 5.5M ARR with exit</h5>
-    <ul>
-        <li>Owned overarching architecture strategy for 3 products</li>
-        <li>Built team still building products and managing infrastructure</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>Director of Engineering (Remote) | Patient Pattern</h3>
-    <h4>Feb 2019 – Oct 2021 | Charlevoix, MI (Remote)</h4>
-    <h5>TLDR; 50k ARR to 1.5M ARR</h5>
-    <ul>
-        <li>Built flagship products with technical founder</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>Council Member | City of Charlevoix</h3>
-    <h4>Feb 2020 – Oct 2021 | Charlevoix, MI</h4>
-    <h5>TLDR; Learned to get yelled at well</h5>
-    <ul>
-        <li>Served as elected council member, contributing to municipal planning, infrastructure decisions, and budget oversight.</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>Engineer II | SpotHero</h3>
-    <h4>Feb 2018 – Feb 2019 | Chicago, IL</h4>
-    <h5>TLDR; Python, Dango, Java, DropWizard, Redis, RabbitMQ, Celery, K8s, Helm, AWS</h5>
-    <ul>
-        <li>Led the Efficiency Team, supporting customer success operations by unifying disparate systems and eliminating manual workflows through automation, backend service integration, and process redesign.</li>
-        <li>Built internal tools in Python (Django) that reduced resolution times for support agents and improved end-to-end operational visibility.</li>
-        <li>Led the Operator Team, owning the supply side of SpotHero's two-sided marketplace and ensuring real-time accuracy of parking inventory across thousands of partner locations.</li>
-        <li>Designed systems that ensured vehicles with valid reservations were properly recognized on-site, directly reducing tow incidents and improving trust with operators.</li>
-        <li>Improved resilience of external vendor integrations, implementing retry logic, health checks, and alerting that significantly decreased incident volume.</li>
-        <li>Nightly on call team: 5 of us out of 50-60 were lucky enough to be the first line of defense when the site went down (usually bad migrations)</li>
-    </ul>
-
-    <div class="divider pagebreak"></div>
-
-    <h3>Software Engineer | Clockwork Solutions</h3>
-    <h4>Oct 2016 – Feb 2018 | Austin, TX</h4>
-    <h5>TLDR; Java & Spring Boot & Apach Nifi & Docker & Rancher v1 & AWS</h5>
-    <ul>
-        <li>Worked on US military fleet optimization technology via complex maintenance scheduling</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>Full Stack Software Developer I | General Motors</h3>
-    <h4>Sep 2013 – Oct 2016 | Austin, TX</h4>
-    <h5>TLDR; Java & Spring MVC & ExtJS & Eclipse w/ D3</h5>
-    <ul>
-        <li>Built combinatorics system that would validate marketing forecasts to minimize tooling waste 10 years before cars were built</li>
-        <li>Application save ~2 billion off supply chain in 2 years</li>
-        <li>Met a great mentor who made me realize I didn't need to go back to school to do what I was already doing</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>SDev &lt;= Manual QA | General Motors</h3>
-    <h4>Sep 2013 – Feb 2014 | Austin, TX</h4>
-    <h5>TLDR; Selenium & HTML/CSS/JS</h5>
-    <ul>
-        <li>Learned about telling people smarter than me they are wrong</li>
-        <li>Placed in manual QA and worked extra hours to learn to code</li>
-        <li>Built first automated functional testing framework in Selenium for Global Purchasing and Supply Chain</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h1>Education</h1>
-
-    <div class="divider"></div>
-
-    <h3>Indiana University | Kelley School of Business | Bloomington, Indiana</h3>
-    <ul>
-        <li>B.S. Public Policy Analysis</li>
-    </ul>
-    <h3>Indiana University | College of Arts & Sciences | Bloomington, Indiana</h3>
-    <ul>
-        <li>B.S. Mathematics (Theoretical PhD Track)</li>
-        <li>B.A. Economics (Econometrics PhD Track)</li>
-        <li>First Year PhD Econometrics completed</li>
-    </ul>
-
-    <h1>Volunteering</h1>
-
-    <h3>Board Member | Top of Michigan Trails Council</h3>
-    <h4>Sep 2020 – Present | Petoskey, MI</h4>
-    <ul>
-        <li>Support strategic planning, capital budgeting, and operational oversight for a regional outdoor recreation nonprofit</li>
-        <li>Provide technical guidance for GIS tools, mapping, and trail planning systems</li>
-        <li>Collaborate with cross-functional stakeholders (government, private donors, community leaders)</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <h3>Peer Tutor | Indiana University | Kelley School of Business</h3>
-    <h4>2010 – 2012 | Bloomington, IN</h4>
-    <ul>
-        <li>Teaching assistant fopr advanced Mircosoft Excel reinforcing foundational problem-solving and communication skills.</li>
-    </ul>
-</main>
-<footer>
-
-</footer>
+</div>
 </body>
 </html>
