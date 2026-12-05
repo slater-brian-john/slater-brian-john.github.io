@@ -99,9 +99,9 @@
   Architecture I owned the architecture across three healthcare products and helped grow ARR from
   $50k to $5.5M through an exit. Today I build AI platforms hands-on, so the strategy I set is
   proven in code: graph-based context, evals that decide every change, and governance that keeps
-  humans in control of agents. Agents work around the clock, so I engineer for volume: about a
-  thousand agent-driven commits a month, hundreds of repositories in one graph, pipelines over 166M+
-  rows. I work across teams and with leadership, not inside one system.
+  humans in control of agents. Agents work around the clock, so I engineer for volume: hundreds of
+  agent-driven changes a week, hundreds of repositories in one graph, pipelines over hundreds of
+  millions of rows. I work across teams and with leadership, not inside one system.
 </p>
 <p class="tagline">Tuning the harness, not chasing the model.</p>
 
@@ -127,12 +127,14 @@
   </div>
   <div class="tldr">Set the platform strategy across a portfolio of products (AI tooling, healthcare data, connected devices), each built by a team of AI agents.</div>
   <ul>
-    <li><b>Agentic delivery at volume:</b> I run about 30 concurrent AI coding sessions across a dozen products, organised like an engineering org (workers, team leads, one lead orchestrator). Agents never stop, so the volume is real: about 1,000 commits a month on the healthcare products and 190k recorded agent actions, kept reviewable with per-PR preview environments, CI-only deploys and an operating rule for every dated incident.</li>
+    <li><b>Agentic delivery at volume:</b> I run about 30 concurrent AI coding sessions across a dozen products, organised like an engineering org (workers, team leads, one lead orchestrator). Agents never stop, so the volume is real: hundreds of agent-driven changes a week and 190k recorded agent actions, kept reviewable with per-PR preview environments, CI-only deploys and an operating rule for every dated incident.</li>
     <li><b>Governed AI research tool for a museum archive</b> (live with testers): copyright rights enforced inside retrieval, every curation a human-approved proposal. Graph retrieval cut answers from ~96 s to under 0.5 s; evals raised recall@5 4.2×, and I declined a faster toolset when its recall fell.</li>
     <li><b>Transducer:</b> generator that turns an OpenAPI spec into a typed client, CLI, MCP server, Claude skills, plugin and desktop bundle, with mock servers and replayed evals. Eight plugins built on it.</li>
     <li><b>Multi-agent deliberation engine</b> built on game theory, plus a permission gate for coding agents that cut approval prompts about 80% without letting through secret leaks or destructive deletes. A redesigned review protocol used 97% fewer input tokens.</li>
+    <li><b>Healthcare products, as co-founder: PBJ 360 and Payer Index.</b> I built the platforms and the guardrails that let AI agents ship most of the app code safely.</li>
+    <li class="print-only"><b>PBJ 360</b> (staffing compliance for skilled nursing): built the platform under an agent-written app: data harvesting from CMS systems, protected handling of patient data, per-PR preview environments and CI-only deploys. My co-founder directs the app; I own the platform and its governance.</li>
+    <li class="print-only"><b>Payer Index</b> (grew out of Clariti): primary author of the backend behind large-scale Transparency in Coverage pricing data and a versioned, cited index of Medicare Advantage payer policies. I built the data pipelines and the capture tooling that keeps patient data out; my co-founder built most of the app.</li>
     <li><b>Connected water-monitoring buoys:</b> Rust firmware, signed over-the-air updates with rollback, mTLS device cloud, and a closed loop from a low-oxygen reading to an aerator on a live pond. Four units in the field.</li>
-    <li class="print-only"><b>Healthcare data:</b> payer pricing pipeline at 166M+ line items, re-shaped from 120 s queries to about 1 s for under $1/month; a harvester that turned a CMS portal with no API into three OpenAPI specs; PHI-safe capture tooling that scrubs sessions before anything is stored.</li>
     <li class="print-only"><b>Preamp:</b> an open-source Claude plugin that helps laid-off engineers build an honest highlights reel while keeping a former employer's confidential details out; 12 evals and a desktop bundle. <a href="https://github.com/Build-Fractal/preamp">github.com/Build-Fractal/preamp</a></li>
     <li class="print-only"><b>Public data at national scale:</b> 88k historic-landmark PDFs harvested and embedded, with measured LLM extraction accuracy and cost per run.</li>
   </ul>
@@ -155,6 +157,8 @@
   <ul>
     <li>As Director (2019–2021): built the flagship products with the technical founder, taking ARR from $50k to $1.5M.</li>
     <li>As VP (2021–2023): owned architecture across three products and grew ARR from $1.5M to $5.5M through the exit. The team I built kept building the products and running the infrastructure.</li>
+    <li>Learned healthcare EDI on the job and built under regulation: standards-based data interchange between providers, payers and CMS, HIPAA and CMS reporting.</li>
+    <li class="print-only">That fluency carried into the later products: payer pricing and policy rules in Payer Index, CMS staffing reporting in PBJ 360. Building where every data flow has a rulebook, and auditors read the output, is the normal case for me, not the exception.</li>
   </ul>
 </div>
 
